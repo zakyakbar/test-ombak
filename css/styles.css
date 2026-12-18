@@ -1,0 +1,598 @@
+:root {
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --brand-red: #dc0018;
+  --brand-red-dark: #b30014;
+  --navy-total: #162238;
+  --branch-bg: #eef1f6;
+  --positive: #0d9488;
+  --negative: #dc2626;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- LOGIN SCREEN --- */
+.login-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #162238 0%, #24344d 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: #fff;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-badge {
+  display: inline-block;
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.login-brand h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.login-brand p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 12.5px;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-group input:focus {
+  border-color: var(--brand-red);
+}
+
+.login-error {
+  background: #fef2f2;
+  color: var(--negative);
+  border: 1px solid #fecaca;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.login-hint {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--text-secondary);
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-red-dark);
+}
+
+.btn-block {
+  width: 100%;
+  padding: 10px;
+}
+
+.btn-import {
+  background: #162238;
+  color: #fff;
+  border-color: #162238;
+}
+
+.btn-import:hover {
+  background: #243656;
+}
+
+.btn-outline {
+  background: #fff;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: #e5e7eb;
+}
+
+.btn-ghost:hover {
+  background: #f3f4f6;
+  color: var(--text-primary);
+}
+
+/* --- HEADER --- */
+.top-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.logo-subtitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3f4f6;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.nav-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: var(--brand-red);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.role-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.role-badge.admin {
+  background: #fef2f2;
+  color: var(--brand-red);
+}
+
+/* --- TOAST --- */
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #162238;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+}
+
+/* --- MAIN CONTENT & CARD --- */
+.main-content {
+  max-width: 1440px;
+  margin: 20px auto;
+  padding: 0 20px 40px;
+}
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.section-desc {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  max-width: 900px;
+}
+
+/* --- FILTER BAR --- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.filter-select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: #fff;
+  min-width: 190px;
+  outline: none;
+}
+
+.segmented-control {
+  display: inline-flex;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #fff;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg-btn.active {
+  background: var(--brand-red);
+  color: #ffffff;
+}
+
+/* --- STO TABLE WITH FREEZE HEADER & STICKY LEFT COLUMNS --- */
+.table-scroll-wrapper {
+  width: 100%;
+  max-height: 70vh; /* Scroll vertikal internal agar header ter-freeze sempurna */
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  position: relative;
+  background: #fff;
+}
+
+/* Mode saat di-capture menjadi PNG penuh (tanpa terpotong scroll) */
+.table-scroll-wrapper.capture-mode {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.sto-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.sto-table th,
+.sto-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid rgba(229, 231, 235, 0.7);
+  white-space: nowrap;
+}
+
+/* FREEZE HEADER (BARIS 1 & BARIS 2) */
+.sto-table thead th {
+  position: sticky;
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  z-index: 20;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.sto-table thead tr.header-group-row th {
+  top: 0;
+  height: 34px;
+}
+
+.sto-table thead tr.header-sub-row th {
+  top: 34px;
+  height: 32px;
+}
+
+/* STICKY KOLOM KIRI (STO & Nama STO - Cluster) */
+.sto-table th.col-sto,
+.sto-table td.col-sto {
+  position: sticky;
+  left: 0;
+  width: 72px;
+  min-width: 72px;
+  max-width: 72px;
+  text-align: left;
+  z-index: 15;
+}
+
+.sto-table th.col-nama,
+.sto-table td.col-nama {
+  position: sticky;
+  left: 72px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  text-align: left;
+  z-index: 15;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Sudut Kiri Atas (Header + Sticky Left) harus memiliki z-index tertinggi */
+.sto-table thead th.col-sto,
+.sto-table thead th.col-nama {
+  z-index: 30;
+  text-align: center;
+}
+
+/* BODY CELL STYLES */
+.sto-table tbody td.col-sto {
+  background: #ffffff;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sto-table tbody td.col-nama {
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 11.5px;
+}
+
+.sto-table tbody tr:hover td {
+  background-color: #f9fafb;
+}
+
+.num-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.val-pos {
+  color: var(--positive);
+  font-weight: 600;
+}
+
+.val-neg {
+  color: var(--negative);
+  font-weight: 600;
+}
+
+.val-neutral {
+  color: var(--text-primary);
+}
+
+/* BARIS SUBTOTAL BRANCH */
+.sto-table tbody tr.row-branch td {
+  background-color: var(--branch-bg);
+  font-weight: 700;
+  color: var(--text-primary);
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.sto-table tbody tr.row-branch td.col-sto,
+.sto-table tbody tr.row-branch td.col-nama {
+  background-color: var(--branch-bg);
+}
+
+/* BARIS GRAND TOTAL REGIONAL (JAKARTA BANTEN) */
+.sto-table tbody tr.row-total td {
+  background-color: var(--navy-total);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sto-table tbody tr.row-total td.col-sto,
+.sto-table tbody tr.row-total td.col-nama {
+  background-color: var(--navy-total);
+  color: #ffffff;
+}
+
+.sto-table tbody tr.row-total td.val-pos {
+  color: #5eead4;
+}
+
+.sto-table tbody tr.row-total td.val-neg {
+  color: #fca5a5;
+}
+
+/* FOOTNOTE */
+.table-footnotes {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* KPI GRID FOR OTHER TABS */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.kpi-box {
+  background: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.kpi-box .kpi-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.kpi-box .kpi-val {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--text-primary);
+}

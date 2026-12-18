@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales HH JABAT Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Library Eksternal (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <!-- LOGIN OVERLAY -->
+  <div id="login-screen" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">JABAT</div>
+        <h1>Sales HH Dashboard</h1>
+        <p>Regional Jakarta Banten • Monitoring IO, RE, PS</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-password">Masukkan Kata Sandi Akses</label>
+          <input type="password" id="login-password" placeholder="Masukkan password..." required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="login-error hidden">Password salah. Silakan periksa kembali.</div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk ke Dashboard</button>
+      </form>
+      <div class="login-hint">
+        <small>Akses Viewer &amp; Admin tersedia sesuai kredensial tim.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="header-left">
+        <!-- TOMBOL IMPORT EXCEL: KHUSUS ADMIN & TEPAT DI SEBELAH KIRI LOGO -->
+        <div id="admin-import-wrapper" class="admin-only hidden">
+          <input type="file" id="excel-file-input" accept=".xlsx,.xls" class="hidden" />
+          <button type="button" id="btn-import-excel" class="btn btn-import" title="Import file sales_HH_Jabat_Adm_YYYYMMDD.xlsx">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Import Excel</span>
+          </button>
+        </div>
+
+        <div class="brand-logo">
+          <div class="logo-mark">TS</div>
+          <div class="logo-text">
+            <span class="logo-title">Sales HH JABAT</span>
+            <span class="logo-subtitle" id="data-period-label">Data s.d. 9 Desember 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-tab" data-page="summary">Summary</button>
+        <button class="nav-tab" data-page="product">Product</button>
+        <button class="nav-tab" data-page="territory">Territory</button>
+        <button class="nav-tab active" data-page="sto">STO</button>
+      </nav>
+
+      <div class="header-right">
+        <span id="role-badge" class="role-badge">Viewer</span>
+        <button type="button" id="btn-logout" class="btn btn-ghost" title="Keluar">Keluar</button>
+      </div>
+    </header>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast-banner" class="toast-banner hidden"></div>
+
+    <!-- PAGE CONTAINER -->
+    <main class="main-content">
+      <!-- PAGE: SUMMARY -->
+      <section id="page-summary" class="page-view hidden"></section>
+
+      <!-- PAGE: PRODUCT -->
+      <section id="page-product" class="page-view hidden"></section>
+
+      <!-- PAGE: TERRITORY -->
+      <section id="page-territory" class="page-view hidden"></section>
+
+      <!-- PAGE: STO (Fokus Utama Sesuai Permintaan D) -->
+      <section id="page-sto" class="page-view"></section>
+    </main>
+  </div>
+
+  <!-- MODULAR SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/excelParser.js"></script>
+  <script src="js/exportPng.js"></script>
+  <script src="js/pages/summaryPage.js"></script>
+  <script src="js/pages/productPage.js"></script>
+  <script src="js/pages/territoryPage.js"></script>
+  <script src="js/pages/stoPage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
